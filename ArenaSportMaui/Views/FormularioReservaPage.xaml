@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ArenaSportMaui.Views.FormularioReservaPage"
+             Title="{Binding TituloPagina}"
+             BackgroundColor="#F8FAFC">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="18" Spacing="12">
+
+            <Label Text="{Binding TituloPagina}" FontSize="20" FontAttributes="Bold" TextColor="#0F172A" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="#0284C7" />
+
+            
+            <Label Text="Seleccione Cancha *" FontSize="13" FontAttributes="Bold" TextColor="#334155" />
+            <Picker Title="Elija una cancha..."
+                    ItemsSource="{Binding Canchas}"
+                    ItemDisplayBinding="{Binding NombreCancha}"
+                    SelectedItem="{Binding CanchaSeleccionada}"
+                    BackgroundColor="White" />
+
+            
+            <Label Text="Seleccione Socio / Cliente *" FontSize="13" FontAttributes="Bold" TextColor="#334155" />
+            <Picker Title="Elija un cliente..."
+                    ItemsSource="{Binding Clientes}"
+                    ItemDisplayBinding="{Binding NombreCompleto}"
+                    SelectedItem="{Binding ClienteSeleccionado}"
+                    BackgroundColor="White" />
+
+            
+            <Label Text="Encargado de Turno *" FontSize="13" FontAttributes="Bold" TextColor="#334155" />
+            <Picker Title="Elija un encargado..."
+                    ItemsSource="{Binding Encargados}"
+                    ItemDisplayBinding="{Binding NombreCompleto}"
+                    SelectedItem="{Binding EncargadoSeleccionado}"
+                    BackgroundColor="White" />
+
+            
+            <Label Text="Fecha de Reserva" FontSize="13" FontAttributes="Bold" TextColor="#334155" />
+            <DatePicker Date="{Binding FechaReserva}" BackgroundColor="White" />
+
+            
+            <Label Text="Cantidad de Horas (1 a 12)" FontSize="13" FontAttributes="Bold" TextColor="#334155" />
+            <Entry Text="{Binding Horas}" Keyboard="Numeric" Placeholder="Ej: 2" BackgroundColor="White" />
+
+            
+            <Grid ColumnDefinitions="*, Auto" Padding="4,6">
+                <Label Grid.Column="0" Text="¿Incluye Balón y Petos?" VerticalOptions="Center" FontSize="14" TextColor="#1E293B" />
+                <Switch Grid.Column="1" IsToggled="{Binding IncluyeBalon}" OnColor="#0284C7" />
+            </Grid>
+
+            <!-- Picker de Estado -->
+            <Label Text="Estado de la Reserva" FontSize="13" FontAttributes="Bold" TextColor="#334155" />
+            <Picker ItemsSource="{Binding EstadosDisponibles}"
+                    SelectedItem="{Binding Estado}"
+                    BackgroundColor="White" />
+
+            
+            <Border BackgroundColor="#ECFDF5" Stroke="#A7F3D0" StrokeShape="RoundRectangle 10" Padding="14" Margin="0,6">
+                <HorizontalStackLayout Spacing="10">
+                    <Label Text="TOTAL A PAGAR:" FontSize="14" FontAttributes="Bold" TextColor="#065F46" VerticalOptions="Center" />
+                    <Label Text="{Binding TotalPagar, StringFormat='${0:N0}'}" FontSize="22" FontAttributes="Bold" TextColor="#059669" />
+                </HorizontalStackLayout>
+            </Border>
+
+            
+            <Button Text="Guardar Reserva"
+                    Command="{Binding GuardarCommand}"
+                    BackgroundColor="#059669"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    HeightRequest="48" />
+
+            <Button Text="Cancelar"
+                    Command="{Binding CancelarCommand}"
+                    BackgroundColor="#E2E8F0"
+                    TextColor="#334155"
+                    FontAttributes="Bold"
+                    CornerRadius="10"
+                    HeightRequest="44" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

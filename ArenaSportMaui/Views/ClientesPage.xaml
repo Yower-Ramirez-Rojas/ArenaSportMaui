@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ArenaSportMaui.Views.ClientesPage"
+             Title="Socios y Clientes"
+             BackgroundColor="#F8FAFC">
+
+    <Grid RowDefinitions="Auto, *" Padding="16" RowSpacing="12">
+
+        
+        <Border Grid.Row="0" BackgroundColor="White" Stroke="#CBD5E1" StrokeShape="RoundRectangle 12" Padding="14">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Registrar Nuevo Socio" FontSize="16" FontAttributes="Bold" TextColor="#0F172A" />
+
+                <Entry Placeholder="Nombre completo" Text="{Binding NombreCompleto}" />
+                <Entry Placeholder="Teléfono (Ej: +56912345678)" Text="{Binding Telefono}" Keyboard="Telephone" />
+
+                <Grid ColumnDefinitions="*, Auto">
+                    <Label Grid.Column="0" Text="¿Es Socio Frecuente?" VerticalOptions="Center" TextColor="#334155" />
+                    <Switch Grid.Column="1" IsToggled="{Binding EsSocioFrecuente}" OnColor="#0284C7" />
+                </Grid>
+
+                <Button Text="Guardar Socio"
+                        Command="{Binding AgregarClienteCommand}"
+                        BackgroundColor="#0284C7"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="8" />
+            </VerticalStackLayout>
+        </Border>
+
+        
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Clientes}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Margin="0,4" Padding="12" BackgroundColor="White" Stroke="#E2E8F0" StrokeShape="RoundRectangle 10">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label Text="{Binding NombreCompleto}" FontSize="15" FontAttributes="Bold" TextColor="#0F172A" />
+                                <Label Text="{Binding Telefono}" FontSize="12" TextColor="#64748B" />
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1"
+                                   Text="SOCIO VIP"
+                                   IsVisible="{Binding EsSocioFrecuente}"
+                                   FontSize="11"
+                                   FontAttributes="Bold"
+                                   TextColor="#059669"
+                                   VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

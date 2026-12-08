@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ArenaSportMaui.ViewModels"
+             x:Class="ArenaSportMaui.Views.ReservasPage"
+             Title="Catálogo de Reservas"
+             BackgroundColor="#F8FAFC">
+
+    <Grid RowDefinitions="Auto, Auto, *" Padding="12" RowSpacing="10">
+
+        
+        <Grid Grid.Row="0" ColumnDefinitions="*, Auto" ColumnSpacing="8">
+            <SearchBar Grid.Column="0"
+                       Placeholder="Buscar por cliente, cancha o estado..."
+                       Text="{Binding TextoBusqueda}"
+                       BackgroundColor="White" />
+            <Button Grid.Column="1"
+                    Text="+ Nueva"
+                    Command="{Binding IrANuevaReservaCommand}"
+                    BackgroundColor="#0284C7"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="8" />
+        </Grid>
+
+        <ActivityIndicator Grid.Row="1" IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" Color="#0284C7" />
+
+       
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Reservas}" EmptyView="No hay reservas registradas.">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Margin="0,5" Padding="14" BackgroundColor="White" Stroke="#CBD5E1" StrokeShape="RoundRectangle 12">
+                        <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto, Auto" RowSpacing="4">
+
+                           
+                            <Label Grid.Row="0" Grid.Column="0"
+                                   Text="{Binding NombreCanchaTexto}"
+                                   FontSize="16" FontAttributes="Bold" TextColor="#0F172A" />
+
+                            <Border Grid.Row="0" Grid.Column="1" BackgroundColor="#DBEAFE" StrokeThickness="0" StrokeShape="RoundRectangle 6" Padding="8,3">
+                                <Label Text="{Binding Estado}" FontSize="11" FontAttributes="Bold" TextColor="#1D4ED8" />
+                            </Border>
+
+                            <Label Grid.Row="1" Grid.ColumnSpan="2"
+                                   Text="{Binding NombreClienteTexto, StringFormat='Cliente: {0}'}"
+                                   FontSize="13" TextColor="#334155" />
+
+                            <Label Grid.Row="2" Grid.Column="0"
+                                   FontSize="12" TextColor="#64748B">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="{Binding FechaReserva, StringFormat='{0:dd/MM/yyyy}'}" />
+                                        <Span Text=" • " />
+                                        <Span Text="{Binding Horas, StringFormat='{0}h'}" />
+                                        <Span Text=" • " />
+                                        <Span Text="{Binding TotalPagar, StringFormat='${0:N0}'}" FontAttributes="Bold" TextColor="#059669" />
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+
+                         
+                            <HorizontalStackLayout Grid.Row="2" Grid.Column="1" Spacing="6">
+                                <Button Text="Editar"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ReservasViewModel}}, Path=EditarReservaCommand}"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="#F59E0B"
+                                        TextColor="White"
+                                        FontSize="12"
+                                        HeightRequest="34"
+                                        Padding="10,0"
+                                        CornerRadius="6" />
+
+                                <Button Text="Borrar"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ReservasViewModel}}, Path=EliminarReservaCommand}"
+                                        CommandParameter="{Binding .}"
+                                        BackgroundColor="#EF4444"
+                                        TextColor="White"
+                                        FontSize="12"
+                                        HeightRequest="34"
+                                        Padding="10,0"
+                                        CornerRadius="6" />
+                            </HorizontalStackLayout>
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>
